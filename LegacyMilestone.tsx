@@ -1,7 +1,9 @@
 // LegacyMilestoneItem.tsx
 import React from "react";
 
-// ✅ Define explicit prop types for clarity and maintainability
+// NOTE: Apologies, I was using tailwind utility classes as I was thinking of the refactor so the styles where replaced with classes
+
+// Define explicit prop types for clarity and maintainability
 interface LegacyMilestoneItemProps {
   id: string;
   title: string;
@@ -11,7 +13,7 @@ interface LegacyMilestoneItemProps {
   onEdit: (id: string) => void;
 }
 
-// ✅ A small helper hook for toggle logic (can be reused in other components)
+// A small helper hook for toggle logic (can be reused in other components)
 const useToggleStatus = (
   status: "Pending" | "Completed",
   onUpdateStatus: (newStatus: "Pending" | "Completed") => void
@@ -23,7 +25,7 @@ const useToggleStatus = (
   return toggleStatus;
 };
 
-// ✅ Subcomponent: Display milestone details (makes rendering easier to extend)
+// Subcomponent: Display milestone details (makes rendering easier to extend)
 const MilestoneDetails: React.FC<{
   title: string;
   dueDate: string;
@@ -42,7 +44,7 @@ const MilestoneDetails: React.FC<{
   </div>
 );
 
-// ✅ Main Component
+// Main Component
 const LegacyMilestoneItem: React.FC<LegacyMilestoneItemProps> = ({
   id,
   title,
