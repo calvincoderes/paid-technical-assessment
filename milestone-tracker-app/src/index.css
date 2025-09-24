@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* TEST STYLES */
+.test-bg-1 {
+  background-color: blueviolet;
+}
+
+.test-bg-2 {
+  background-color: red;
+}
+
+.test-bg-3 {
+  background-color: green;
+}
+
+.test-bg-4 {
+  background-color: yellow;
+}
+
+.test-text-1 {
+  color: blueviolet;
+}
+
+.test-text-2 {
+  color: red;
+}
+
+.test-text-3 {
+  color: green;
+}

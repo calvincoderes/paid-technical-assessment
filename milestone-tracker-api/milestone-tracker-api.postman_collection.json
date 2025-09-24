@@ -1,0 +1,415 @@
+{
+	"info": {
+		"_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+		"name": "Milestone Tracker API",
+		"description": "Complete API collection for the Milestone Tracker application with SQLite backend",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health & Info",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"health"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "API Info",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Milestones",
+			"item": [
+				{
+					"name": "Get All Milestones",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/milestones",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"milestones"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Milestones by Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/milestones?status=pending",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"milestones"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "pending",
+									"description": "Filter by status: pending, in_progress, completed, overdue"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Milestone by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/milestones/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"milestones",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Milestone (Basic)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Complete project documentation\",\n  \"due_date\": \"2025-10-15\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/milestones",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"milestones"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Milestone (With Status)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Implement user authentication\",\n  \"due_date\": \"2025-09-30\",\n  \"status\": \"in_progress\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/milestones",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"milestones"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Milestone (Full)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Updated milestone title\",\n  \"due_date\": \"2025-11-01\",\n  \"status\": \"completed\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/milestones/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"milestones",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Milestone (Status Only)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"completed\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/milestones/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"milestones",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Milestone (Soft Delete)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/milestones/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"milestones",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Error Cases",
+			"item": [
+				{
+					"name": "Create Milestone (Missing Required Fields)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Missing due_date field\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/milestones",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"milestones"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Milestone (Invalid Status)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Test milestone\",\n  \"due_date\": \"2025-10-15\",\n  \"status\": \"invalid_status\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/milestones",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"milestones"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Non-existent Milestone",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/milestones/999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"milestones",
+								"999"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Non-existent Milestone",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"This won't work\",\n  \"status\": \"completed\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/milestones/999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"milestones",
+								"999"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Non-existent Milestone",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/milestones/999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"milestones",
+								"999"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Invalid Route",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/invalid-route",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"invalid-route"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:4000",
+			"type": "string"
+		}
+	]
+}
